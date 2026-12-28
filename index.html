@@ -1,0 +1,94 @@
+
+ background:linear-gradient(135deg,#40347d,#171c35);
+ display:flex;align-items:center;justify-content:center;
+ font-size:38px;margin-bottom:13px;
+}
+.card h3{font-size:16px;margin:5px 0}
+.price{color:#a18cff;font-weight:bold;margin:12px 0}
+button{
+ border:0;border-radius:10px;padding:12px;
+ background:#7862ed;color:white;font-weight:bold;
+ width:100%;cursor:pointer;
+}
+.cart{
+ max-width:620px;margin:20px auto;
+ padding:20px;background:#141a29;
+ border-radius:16px;
+}
+#items{color:#c4c9d8;font-size:14px}
+footer{text-align:center;padding:25px;color:#777f94}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">LINK MARKET</div>
+ <p>DIGITAL PRODUCTS STORE</p>
+</header>
+
+<section class="hero">
+ <h1>YOUR DIGITAL <span>WORLD</span></h1>
+ <p>Выбирай. Покупай. Получай мгновенно.</p>
+</section>
+
+<section class="products">
+ <div class="card">
+  <div class="picture">🌌</div>
+  <h3>Wallpaper PRO</h3>
+  <p>Премиальные обои</p>
+  <div class="price">15 000 сум</div>
+  <button onclick="add('Wallpaper PRO',15000)">Купить</button>
+ </div>
+
+ <div class="card">
+  <div class="picture">📱</div>
+  <h3>Instagram Pack</h3>
+  <p>Набор для Instagram</p>
+  <div class="price">25 000 сум</div>
+  <button onclick="add('Instagram Pack',25000)">Купить</button>
+ </div>
+
+ <div class="card">
+  <div class="picture">🎨</div>
+  <h3>Logo Collection</h3>
+  <p>Коллекция логотипов</p>
+  <div class="price">35 000 сум</div>
+  <button onclick="add('Logo Collection',35000)">Купить</button>
+ </div>
+
+ <div class="card">
+  <div class="picture">🚀</div>
+  <h3>Creator Pack</h3>
+  <p>Пакет для создателей</p>
+  <div class="price">40 000 сум</div>
+  <button onclick="add('Creator Pack',40000)">Купить</button>
+ </div>
+</section>
+
+<section class="cart">
+ <h2>🛒 Корзина</h2>
+ <div id="items">Корзина пуста</div>
+ <h3 id="total">Итого: 0 сум</h3>
+ <button onclick="checkout()">Перейти к заказу</button>
+</section>
+
+<footer>© 2026 LINK MARKET</footer>
+
+<script>
+let cart=[];
+function add(name,price){
+ cart.push({name,price});
+ render();
+}
+function render(){
+ document.getElementById('items').innerHTML=
+ cart.map((x,i)=>`${i+1}. ${x.name} — ${x.price.toLocaleString()} сум`).join('<br>');
+ document.getElementById('total').textContent=
+ 'Итого: '+cart.reduce((s,x)=>s+x.price,0).toLocaleString()+' сум';
+}
+function checkout(){
+ if(!cart.length){alert('Сначала выбери товар');return;}
+ alert('Корзина готова. Следующий этап — подключение Telegram-оплаты.');
+}
+</script>
+</body>
+</html>
