@@ -4,92 +4,106 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LINK MARKET</title>
+<meta name="theme-color" content="#090b12">
+<title>LINK MARKET | Digital Store</title>
 
 <style>
 * {
-    box-sizing: border-box;
     margin: 0;
     padding: 0;
+    box-sizing: border-box;
 }
 
 body {
     background: #090b12;
-    color: white;
+    color: #ffffff;
     font-family: Arial, sans-serif;
+    min-height: 100vh;
 }
 
 header {
     background: #111522;
-    border-bottom: 1px solid #252b3d;
+    border-bottom: 1px solid #292e43;
     padding: 22px 15px;
     text-align: center;
 }
 
 .logo {
-    color: #947aff;
-    font-size: 28px;
+    font-size: 29px;
     font-weight: 900;
+    color: #987cff;
     letter-spacing: 2px;
 }
 
 header p {
     color: #9299ad;
-    font-size: 12px;
+    font-size: 11px;
     margin-top: 7px;
+    letter-spacing: 3px;
 }
 
 .hero {
     text-align: center;
-    padding: 55px 15px 35px;
+    padding: 65px 15px 45px;
 }
 
 .hero h1 {
-    font-size: 34px;
-    line-height: 1.2;
+    font-size: clamp(30px, 7vw, 48px);
+    font-weight: 900;
 }
 
 .hero h1 span {
-    color: #947aff;
+    color: #987cff;
 }
 
 .hero p {
-    color: #a6adc0;
+    color: #a4abc0;
     margin-top: 15px;
-    font-size: 14px;
+    line-height: 1.6;
+}
+
+.hero button {
+    width: auto;
+    padding: 14px 25px;
+    margin-top: 25px;
 }
 
 .section-title {
     text-align: center;
-    margin: 20px 0;
-    font-size: 23px;
+    font-size: 24px;
+    margin: 15px 0 25px;
 }
 
 .products {
+    max-width: 750px;
+    margin: auto;
+    padding: 15px;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 13px;
-    padding: 15px;
-    max-width: 700px;
-    margin: auto;
+    gap: 15px;
 }
 
 .card {
     background: #141a29;
-    border: 1px solid #252e43;
-    border-radius: 17px;
-    padding: 13px;
+    border: 1px solid #292f45;
+    border-radius: 18px;
+    padding: 14px;
+    transition: 0.2s;
+}
+
+.card:active {
+    transform: scale(0.98);
 }
 
 .picture {
-    height: 115px;
-    border-radius: 12px;
-    background: linear-gradient(135deg, #51418e, #171c35);
+    height: 125px;
+    background: linear-gradient(135deg, #5946a2, #191e3a);
+    border-radius: 13px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 43px;
-    margin-bottom: 13px;
+    font-size: 48px;
+    margin-bottom: 15px;
 }
 
 .card h3 {
@@ -98,74 +112,86 @@ header p {
 }
 
 .card p {
-    color: #a6adc0;
+    color: #9da5ba;
     font-size: 12px;
-    min-height: 30px;
+    min-height: 32px;
+    line-height: 1.5;
 }
 
 .price {
-    color: #a18cff;
-    font-size: 15px;
+    color: #a991ff;
     font-weight: bold;
-    margin: 12px 0;
+    font-size: 16px;
+    margin: 13px 0;
 }
 
 button {
-    border: 0;
-    border-radius: 10px;
-    padding: 12px;
-    background: #7862ed;
+    background: #8066f1;
     color: white;
-    font-weight: bold;
+    border: none;
+    border-radius: 11px;
+    padding: 13px;
     width: 100%;
+    font-weight: bold;
     cursor: pointer;
 }
 
-button:active {
-    opacity: 0.75;
+button:hover {
+    background: #957eff;
 }
 
 .cart {
     max-width: 650px;
-    margin: 25px auto;
-    padding: 20px;
+    margin: 30px auto;
+    padding: 22px;
     background: #141a29;
-    border: 1px solid #252e43;
-    border-radius: 17px;
+    border: 1px solid #292f45;
+    border-radius: 18px;
 }
 
 .cart h2 {
-    margin-bottom: 15px;
+    margin-bottom: 18px;
 }
 
 #items {
     color: #c4c9d8;
     font-size: 14px;
-    line-height: 2;
+    line-height: 2.5;
 }
 
 #total {
-    margin: 15px 0;
-    color: #a18cff;
+    color: #a991ff;
+    margin: 18px 0;
 }
 
 .remove {
     width: auto;
-    padding: 5px 10px;
+    padding: 6px 10px;
+    background: #363147;
     margin-left: 8px;
-    background: #383044;
 }
 
 .checkout {
     background: #269b69;
-    margin-top: 10px;
+}
+
+.empty {
+    color: #858da3;
 }
 
 footer {
     text-align: center;
-    padding: 30px 15px;
+    padding: 35px 15px;
     color: #777f94;
+    border-top: 1px solid #252b3d;
     font-size: 12px;
+    line-height: 2;
+}
+
+@media (max-width: 350px) {
+    .products {
+        grid-template-columns: 1fr;
+    }
 }
 </style>
 </head>
@@ -179,89 +205,77 @@ footer {
 
 <section class="hero">
     <h1>YOUR DIGITAL <span>WORLD</span></h1>
-    <p>Выбирай. Покупай. Получай свои цифровые товары.</p>
+    <p>Открой для себя мир цифровых продуктов.</p>
+    <button onclick="scrollToProducts()">ОТКРЫТЬ КАТАЛОГ</button>
 </section>
 
-<h2 class="section-title">OUR PRODUCTS</h2>
+<h2 class="section-title" id="catalog">OUR PRODUCTS</h2>
 
 <section class="products">
 
     <div class="card">
         <div class="picture">🌌</div>
         <h3>Wallpaper PRO</h3>
-        <p>Премиальные обои для телефона</p>
+        <p>Премиальные обои для телефона.</p>
         <div class="price">15 000 сум</div>
-        <button onclick="add('wp','Wallpaper PRO',15000)">
-            Купить
-        </button>
+        <button onclick="add('Wallpaper PRO',15000)">КУПИТЬ</button>
     </div>
 
     <div class="card">
         <div class="picture">📱</div>
         <h3>Instagram Pack</h3>
-        <p>Набор материалов для Instagram</p>
+        <p>Цифровой набор для Instagram.</p>
         <div class="price">25 000 сум</div>
-        <button onclick="add('ip','Instagram Pack',25000)">
-            Купить
-        </button>
+        <button onclick="add('Instagram Pack',25000)">КУПИТЬ</button>
     </div>
 
     <div class="card">
         <div class="picture">🎨</div>
         <h3>Logo Collection</h3>
-        <p>Коллекция цифровых логотипов</p>
+        <p>Коллекция цифровых логотипов.</p>
         <div class="price">35 000 сум</div>
-        <button onclick="add('lc','Logo Collection',35000)">
-            Купить
-        </button>
+        <button onclick="add('Logo Collection',35000)">КУПИТЬ</button>
     </div>
 
     <div class="card">
         <div class="picture">🚀</div>
         <h3>Creator Pack</h3>
-        <p>Материалы для создателей контента</p>
+        <p>Материалы для создателей контента.</p>
         <div class="price">40 000 сум</div>
-        <button onclick="add('cp','Creator Pack',40000)">
-            Купить
-        </button>
+        <button onclick="add('Creator Pack',40000)">КУПИТЬ</button>
     </div>
 
 </section>
 
 <section class="cart">
-    <h2>🛒 ТВОЯ КОРЗИНА</h2>
-
-    <div id="items">Корзина пока пуста</div>
-
+    <h2>МОЯ КОРЗИНА</h2>
+    <div id="items">
+        <span class="empty">Корзина пуста</span>
+    </div>
     <h3 id="total">Итого: 0 сум</h3>
-
     <button class="checkout" onclick="checkout()">
-        ПЕРЕЙТИ К ОФОРМЛЕНИЮ
+        ОФОРМИТЬ ЗАКАЗ
     </button>
 </section>
 
 <footer>
-    LINK MARKET © 2026
-    <p>Digital products store</p>
+    <strong>LINK MARKET</strong><br>
+    DIGITAL PRODUCTS STORE<br>
+    © 2026 ALL RIGHTS RESERVED
 </footer>
 
 <script>
-
-// ВСТАВЬ ИМЯ СВОЕГО БОТА БЕЗ @
-const BOT_USERNAME = "YOUR_BOT_USERNAME";
-
 let cart = [];
 
-function add(id, name, price) {
-    cart.push({
-        id: id,
-        name: name,
-        price: price
+function scrollToProducts() {
+    document.getElementById("catalog").scrollIntoView({
+        behavior: "smooth"
     });
+}
 
+function add(name, price) {
+    cart.push({name: name, price: price});
     render();
-
-    alert(name + " добавлен в корзину!");
 }
 
 function removeItem(index) {
@@ -273,7 +287,7 @@ function render() {
     const items = document.getElementById("items");
 
     if (cart.length === 0) {
-        items.textContent = "Корзина пока пуста";
+        items.innerHTML = '<span class="empty">Корзина пуста</span>';
     } else {
         items.innerHTML = cart.map((item, index) => `
             <div>
@@ -295,24 +309,16 @@ function render() {
 
 function checkout() {
     if (cart.length === 0) {
-        alert("Сначала добавь товар в корзину!");
+        alert("Добавь товар в корзину!");
         return;
     }
 
-    if (BOT_USERNAME === "YOUR_BOT_USERNAME") {
-        alert("Сначала подключим Telegram-бота!");
-        return;
-    }
-
-    const ids = cart.map(item => item.id).join("-");
-
-    const link = "https://t.me/" +
-        BOT_USERNAME +
-        "?start=order_" + ids;
-
-    window.location.href = link;
+    alert(
+        "Твой заказ:\n" +
+        cart.map(item => item.name).join("\n") +
+        "\n\nСледующий этап — подключение Telegram-оплаты."
+    );
 }
-
 </script>
 
 </body>
