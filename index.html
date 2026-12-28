@@ -1,94 +1,319 @@
 
- background:linear-gradient(135deg,#40347d,#171c35);
- display:flex;align-items:center;justify-content:center;
- font-size:38px;margin-bottom:13px;
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LINK MARKET</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
-.card h3{font-size:16px;margin:5px 0}
-.price{color:#a18cff;font-weight:bold;margin:12px 0}
-button{
- border:0;border-radius:10px;padding:12px;
- background:#7862ed;color:white;font-weight:bold;
- width:100%;cursor:pointer;
+
+body {
+    background: #090b12;
+    color: white;
+    font-family: Arial, sans-serif;
 }
-.cart{
- max-width:620px;margin:20px auto;
- padding:20px;background:#141a29;
- border-radius:16px;
+
+header {
+    background: #111522;
+    border-bottom: 1px solid #252b3d;
+    padding: 22px 15px;
+    text-align: center;
 }
-#items{color:#c4c9d8;font-size:14px}
-footer{text-align:center;padding:25px;color:#777f94}
+
+.logo {
+    color: #947aff;
+    font-size: 28px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+header p {
+    color: #9299ad;
+    font-size: 12px;
+    margin-top: 7px;
+}
+
+.hero {
+    text-align: center;
+    padding: 55px 15px 35px;
+}
+
+.hero h1 {
+    font-size: 34px;
+    line-height: 1.2;
+}
+
+.hero h1 span {
+    color: #947aff;
+}
+
+.hero p {
+    color: #a6adc0;
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+.section-title {
+    text-align: center;
+    margin: 20px 0;
+    font-size: 23px;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+    padding: 15px;
+    max-width: 700px;
+    margin: auto;
+}
+
+.card {
+    background: #141a29;
+    border: 1px solid #252e43;
+    border-radius: 17px;
+    padding: 13px;
+}
+
+.picture {
+    height: 115px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #51418e, #171c35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 43px;
+    margin-bottom: 13px;
+}
+
+.card h3 {
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.card p {
+    color: #a6adc0;
+    font-size: 12px;
+    min-height: 30px;
+}
+
+.price {
+    color: #a18cff;
+    font-size: 15px;
+    font-weight: bold;
+    margin: 12px 0;
+}
+
+button {
+    border: 0;
+    border-radius: 10px;
+    padding: 12px;
+    background: #7862ed;
+    color: white;
+    font-weight: bold;
+    width: 100%;
+    cursor: pointer;
+}
+
+button:active {
+    opacity: 0.75;
+}
+
+.cart {
+    max-width: 650px;
+    margin: 25px auto;
+    padding: 20px;
+    background: #141a29;
+    border: 1px solid #252e43;
+    border-radius: 17px;
+}
+
+.cart h2 {
+    margin-bottom: 15px;
+}
+
+#items {
+    color: #c4c9d8;
+    font-size: 14px;
+    line-height: 2;
+}
+
+#total {
+    margin: 15px 0;
+    color: #a18cff;
+}
+
+.remove {
+    width: auto;
+    padding: 5px 10px;
+    margin-left: 8px;
+    background: #383044;
+}
+
+.checkout {
+    background: #269b69;
+    margin-top: 10px;
+}
+
+footer {
+    text-align: center;
+    padding: 30px 15px;
+    color: #777f94;
+    font-size: 12px;
+}
 </style>
 </head>
+
 <body>
+
 <header>
- <div class="logo">LINK MARKET</div>
- <p>DIGITAL PRODUCTS STORE</p>
+    <div class="logo">LINK MARKET</div>
+    <p>DIGITAL PRODUCTS STORE</p>
 </header>
 
 <section class="hero">
- <h1>YOUR DIGITAL <span>WORLD</span></h1>
- <p>Выбирай. Покупай. Получай мгновенно.</p>
+    <h1>YOUR DIGITAL <span>WORLD</span></h1>
+    <p>Выбирай. Покупай. Получай свои цифровые товары.</p>
 </section>
 
+<h2 class="section-title">OUR PRODUCTS</h2>
+
 <section class="products">
- <div class="card">
-  <div class="picture">🌌</div>
-  <h3>Wallpaper PRO</h3>
-  <p>Премиальные обои</p>
-  <div class="price">15 000 сум</div>
-  <button onclick="add('Wallpaper PRO',15000)">Купить</button>
- </div>
 
- <div class="card">
-  <div class="picture">📱</div>
-  <h3>Instagram Pack</h3>
-  <p>Набор для Instagram</p>
-  <div class="price">25 000 сум</div>
-  <button onclick="add('Instagram Pack',25000)">Купить</button>
- </div>
+    <div class="card">
+        <div class="picture">🌌</div>
+        <h3>Wallpaper PRO</h3>
+        <p>Премиальные обои для телефона</p>
+        <div class="price">15 000 сум</div>
+        <button onclick="add('wp','Wallpaper PRO',15000)">
+            Купить
+        </button>
+    </div>
 
- <div class="card">
-  <div class="picture">🎨</div>
-  <h3>Logo Collection</h3>
-  <p>Коллекция логотипов</p>
-  <div class="price">35 000 сум</div>
-  <button onclick="add('Logo Collection',35000)">Купить</button>
- </div>
+    <div class="card">
+        <div class="picture">📱</div>
+        <h3>Instagram Pack</h3>
+        <p>Набор материалов для Instagram</p>
+        <div class="price">25 000 сум</div>
+        <button onclick="add('ip','Instagram Pack',25000)">
+            Купить
+        </button>
+    </div>
 
- <div class="card">
-  <div class="picture">🚀</div>
-  <h3>Creator Pack</h3>
-  <p>Пакет для создателей</p>
-  <div class="price">40 000 сум</div>
-  <button onclick="add('Creator Pack',40000)">Купить</button>
- </div>
+    <div class="card">
+        <div class="picture">🎨</div>
+        <h3>Logo Collection</h3>
+        <p>Коллекция цифровых логотипов</p>
+        <div class="price">35 000 сум</div>
+        <button onclick="add('lc','Logo Collection',35000)">
+            Купить
+        </button>
+    </div>
+
+    <div class="card">
+        <div class="picture">🚀</div>
+        <h3>Creator Pack</h3>
+        <p>Материалы для создателей контента</p>
+        <div class="price">40 000 сум</div>
+        <button onclick="add('cp','Creator Pack',40000)">
+            Купить
+        </button>
+    </div>
+
 </section>
 
 <section class="cart">
- <h2>🛒 Корзина</h2>
- <div id="items">Корзина пуста</div>
- <h3 id="total">Итого: 0 сум</h3>
- <button onclick="checkout()">Перейти к заказу</button>
+    <h2>🛒 ТВОЯ КОРЗИНА</h2>
+
+    <div id="items">Корзина пока пуста</div>
+
+    <h3 id="total">Итого: 0 сум</h3>
+
+    <button class="checkout" onclick="checkout()">
+        ПЕРЕЙТИ К ОФОРМЛЕНИЮ
+    </button>
 </section>
 
-<footer>© 2026 LINK MARKET</footer>
+<footer>
+    LINK MARKET © 2026
+    <p>Digital products store</p>
+</footer>
 
 <script>
-let cart=[];
-function add(name,price){
- cart.push({name,price});
- render();
+
+// ВСТАВЬ ИМЯ СВОЕГО БОТА БЕЗ @
+const BOT_USERNAME = "YOUR_BOT_USERNAME";
+
+let cart = [];
+
+function add(id, name, price) {
+    cart.push({
+        id: id,
+        name: name,
+        price: price
+    });
+
+    render();
+
+    alert(name + " добавлен в корзину!");
 }
-function render(){
- document.getElementById('items').innerHTML=
- cart.map((x,i)=>`${i+1}. ${x.name} — ${x.price.toLocaleString()} сум`).join('<br>');
- document.getElementById('total').textContent=
- 'Итого: '+cart.reduce((s,x)=>s+x.price,0).toLocaleString()+' сум';
+
+function removeItem(index) {
+    cart.splice(index, 1);
+    render();
 }
-function checkout(){
- if(!cart.length){alert('Сначала выбери товар');return;}
- alert('Корзина готова. Следующий этап — подключение Telegram-оплаты.');
+
+function render() {
+    const items = document.getElementById("items");
+
+    if (cart.length === 0) {
+        items.textContent = "Корзина пока пуста";
+    } else {
+        items.innerHTML = cart.map((item, index) => `
+            <div>
+                ${item.name} — ${item.price.toLocaleString("ru-RU")} сум
+                <button class="remove" onclick="removeItem(${index})">
+                    Удалить
+                </button>
+            </div>
+        `).join("");
+    }
+
+    const total = cart.reduce(
+        (sum, item) => sum + item.price, 0
+    );
+
+    document.getElementById("total").textContent =
+        "Итого: " + total.toLocaleString("ru-RU") + " сум";
 }
+
+function checkout() {
+    if (cart.length === 0) {
+        alert("Сначала добавь товар в корзину!");
+        return;
+    }
+
+    if (BOT_USERNAME === "YOUR_BOT_USERNAME") {
+        alert("Сначала подключим Telegram-бота!");
+        return;
+    }
+
+    const ids = cart.map(item => item.id).join("-");
+
+    const link = "https://t.me/" +
+        BOT_USERNAME +
+        "?start=order_" + ids;
+
+    window.location.href = link;
+}
+
 </script>
+
 </body>
 </html>
